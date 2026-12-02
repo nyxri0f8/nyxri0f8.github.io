@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Varun S — Electronics Engineer · 電子</title>
+<meta name="description" content="Varun S — pre-final year B.E. ECE student at Rajalakshmi Institute of Technology, Chennai, building edge AI, embedded hardware and products used by governments. Co-lead of MSS, superadmin of RIT's PARAM Shavak supercomputer. Chennai, India." />
+<meta name="theme-color" content="#e7e3db" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='9' fill='%23b3261e'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='%23f3ede2' font-family='serif'%3E%E9%81%93%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..800&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Shippori+Mincho:wght@500;700;800&family=Yuji+Boku&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module" src="main.js?v=4b"></script>
+</head>
+<body class="is-loading">
+
+<!-- shared SVG defs: ink filters + hanko seal -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="inkEdge" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" />
+    </filter>
+    <filter id="stamp" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="grain" />
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.15" result="holes" />
+      <feComposite in="SourceGraphic" in2="holes" operator="in" result="pitted" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="warp" />
+      <feDisplacementMap in="pitted" in2="warp" scale="3" />
+    </filter>
+    <symbol id="seal" viewBox="0 0 100 100">
+      <rect x="4" y="4" width="92" height="92" rx="7" fill="#b3261e" />
+      <rect x="11" y="11" width="78" height="78" rx="3" fill="none" stroke="#f1eadf" stroke-width="2.4" />
+      <text x="50" y="45" text-anchor="middle" font-family="Shippori Mincho, serif" font-weight="800" font-size="31" fill="#f1eadf">ヴァ</text>
+      <text x="50" y="80" text-anchor="middle" font-family="Shippori Mincho, serif" font-weight="800" font-size="31" fill="#f1eadf">ルン</text>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- LOADER -->
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="loader__seal" viewBox="0 0 100 100"><use href="#seal" filter="url(#stamp)" /></svg>
+  <p class="loader__txt"><span id="loadNum">0</span><i>墨を磨る — grinding the ink</i></p>
+  <div class="loader__bar"><i id="loadBar"></i></div>
+  <div class="enter" id="enter">
+    <button type="button" class="enter__btn" data-sound="1"><span class="enter__k">音</span><span>Enter with sound</span></button>
+    <button type="button" class="enter__btn enter__btn--quiet" data-sound="0"><span>Enter quietly</span></button>
+  </div>
+</div>
+
+<!-- INTRO FILM -->
+<div class="intro" id="intro" aria-hidden="true">
+  <canvas id="introGl"></canvas>
+  <div class="intro__cap" id="introCap"><b></b><span></span></div>
+  <div class="intro__bars"><i></i><i></i></div>
+</div>
+<button class="skip" id="skip" type="button">Skip intro <span aria-hidden="true">»</span></button>
+
+<canvas class="ink" id="ink" aria-hidden="true"></canvas>
+<canvas class="petals" id="petals" aria-hidden="true"></canvas>
+<canvas class="brushfx" id="brushfx" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="nav__logo" aria-label="Varun S — home">
+    <svg viewBox="0 0 100 100"><use href="#seal" filter="url(#stamp)" /></svg>
+    <span>Varun S</span>
+  </a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#honours">Honours</a><a href="#work">Work</a><a href="#systems">Systems</a><a href="#path">Path</a>
+  </nav>
+  <div class="nav__right">
+    <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Toggle ambient sound"><span class="snd__bars"><i></i><i></i><i></i><i></i></span><span class="snd__t">Sound</span></button>
+    <a class="btn btn--ink nav__cta" href="#contact"><span>Contact</span></a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO: the ink world (WebGL) is behind; DOM carries text + hanging tags -->
+  <section class="hero" id="hero">
+    <h1 class="sr-only">Varun S — electronics engineer. Edge AI, embedded systems and products.</h1>
+
+    <div class="hero__mark" aria-hidden="true">
+      <p class="hero__kanji">電子</p>
+      <p class="hero__vert">電子技術者 · 大器晩成</p>
+    </div>
+
+    <ul class="seals" id="seals" aria-label="What I work on">
+      <li><span class="seals__s"><b>智</b></span><span class="seals__l">Edge AI</span></li>
+      <li><span class="seals__s"><b>器</b></span><span class="seals__l">Embedded</span></li>
+      <li><span class="seals__s"><b>形</b></span><span class="seals__l">Apps</span></li>
+      <li><span class="seals__s"><b>算</b></span><span class="seals__l">HPC</span></li>
+    </ul>
+
+    <div class="hero__copy">
+      <p class="eyebrow hero__in">Pre-final year B.E. ECE · Rajalakshmi Institute of Technology, Chennai</p>
+      <p class="hero__lede hero__in">I build systems that leave the lab: on-device AI, embedded hardware, and a government app launched by two Governors.</p>
+      <div class="hero__ctas hero__in">
+        <a class="btn btn--ink" href="#work"><span>See the work</span><i>↓</i></a>
+        <a class="btn btn--line" href="Varun_S_Resume.pdf" target="_blank" rel="noopener"><span>Résumé</span><i>↗</i></a>
+      </div>
+    </div>
+    <div class="hero__scroll hero__in" aria-hidden="true"><span>Scroll</span><i></i></div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto paper" id="about">
+    <figure class="manifesto__art">
+      <div class="inkreveal" id="habokuWrap"><img src="assets/art/haboku.webp" alt="Splashed-ink landscape (Haboku Sansui) by Sesshū Tōyō, 1495" loading="lazy" /></div>
+      <figcaption class="caption">Sesshū Tōyō · <i>Haboku Sansui</i> · 1495</figcaption>
+    </figure>
+    <div class="manifesto__text">
+      <p class="eyebrow">一 · Approach</p>
+      <p class="manifesto__big" id="manifesto">One brush, many strokes. I design the circuit, train the model, write the app and run the server it lives on, so the whole thing works when it reaches real people.</p>
+      <div class="facts">
+        <div><b data-count="406">0</b><span>government schemes in MSS</span></div>
+        <div><b data-count="2">0</b><span>Governors launched it</span></div>
+        <div><b data-count="48">0</b><span>CPU cores I administer on PARAM Shavak</span></div>
+        <div><b data-count="15" data-suffix=" tok/s">0</b><span>local LLM on a 25 W Jetson</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HONOURS: hanging scroll (kakejiku) -->
+  <section class="honours" id="honours">
+    <img class="honours__pine" src="assets/art/pine-b.webp" alt="" aria-hidden="true" loading="lazy" />
+    <div class="honours__head">
+      <p class="eyebrow">二 · Honours</p>
+      <h2 class="h2">Launched in <em>two states</em></h2>
+      <p class="honours__sub">MSS matches small businesses, women and students to the government schemes they qualify for. It was released by the Governor of Tamil Nadu, then by the Governor of Maharashtra.</p>
+    </div>
+    <div class="kakejiku" id="kakejiku">
+      <div class="kakejiku__rod kakejiku__rod--top"><i></i><b></b></div>
+      <div class="kakejiku__clip" id="scrollClip">
+        <div class="kakejiku__silk">
+          <div class="kakejiku__paper">
+            <img class="kakejiku__cal" src="assets/art/calligraphy.webp" alt="" aria-hidden="true" loading="lazy" />
+            <div class="honour">
+              <svg class="honour__seal" viewBox="0 0 100 100" aria-hidden="true"><use href="#seal" filter="url(#stamp)" /></svg>
+              <p class="honour__date">7 August 2026 · Lok Bhavan, Chennai</p>
+              <h3>Launched by the Governor of Tamil Nadu</h3>
+              <p>Built by ten RIT students with Swadeshi Shodh Sansthan. I co-lead the project as head of engineering.</p>
+            </div>
+            <div class="honour">
+              <p class="honour__date">November 2026 · Lok Bhavan, Maharashtra</p>
+              <h3>Award received from the Governor of Maharashtra</h3>
+              <p>The Maharashtra edition launched with Marathi support, and I received the MSS award on stage.</p>
+            </div>
+            <div class="honour__stats">
+              <div><b>406</b><span>verified schemes</span></div>
+              <div><b>4</b><span>languages</span></div>
+              <div><b>1,551</b><span>automated tests</span></div>
+            </div>
+            <ul class="honour__list">
+              <li><b>1st Prize + funding</b><span>EDI-TN Nimirnthu Nil Challenge</span></li>
+              <li><b>1st Place</b><span>RIT SDG Competition</span></li>
+              <li><b>Winner</b><span>RIT Designathon</span></li>
+              <li><b>Publication</b><span>ICMEST 2026 · Wiley Scrivener</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="kakejiku__rod kakejiku__rod--bottom" id="rodBottom"><i></i><b></b></div>
+    </div>
+  </section>
+
+  <!-- WORK: sticky 3D laptop over Tōhaku's pines -->
+  <section class="work" id="work">
+    <div class="work__stage" id="workStage">
+      <div class="work__sticky">
+        <div class="work__pinesWrap"><img class="work__pines" id="workPines" src="assets/art/pines.webp" alt="Pine Trees, ink on paper, by Hasegawa Tōhaku, about 1595" /></div>
+        <div class="work__mist" aria-hidden="true"></div>
+        <div class="work__head">
+          <p class="eyebrow">三 · Work</p>
+          <h2 class="h2">Selected work</h2>
+        </div>
+        <canvas class="work__gl" id="laptop" aria-hidden="true"></canvas>
+        <div class="work__info" id="workInfo" aria-live="polite"></div>
+        <ol class="work__index" id="workIndex"></ol>
+        <div class="work__progress"><i id="workBar"></i></div>
+        <span class="caption work__caption">Hasegawa Tōhaku · <i>Pine Trees</i> · c. 1595</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYSTEMS -->
+  <section class="systems paper" id="systems">
+    <div class="systems__head">
+      <p class="eyebrow">四 · Systems</p>
+      <h2 class="h2">The machines <em>behind</em> the work</h2>
+    </div>
+    <div class="ridge" id="ridge">
+      <svg class="ridge__svg" id="ridgeSvg" viewBox="0 0 1600 420" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="ridge__cards">
+        <article class="sys">
+          <p class="sys__k">RIT-HPC · C-DAC PARAM Shavak</p>
+          <h3>Superadmin of the institute's supercomputer</h3>
+          <p>One of two superadmins. Nine departments share it through a SLURM queue with weekly core-hour shares, key-only SSH and sudo-free lab accounts. I co-wrote its user policy.</p>
+          <dl><div><dt>Cores</dt><dd>48</dd></div><div><dt>RAM</dt><dd>187 GB</dd></div><div><dt>GPU</dt><dd>RTX 5000 Ada</dd></div><div><dt>Disk</dt><dd>13 TB</dd></div></dl>
+        </article>
+        <article class="sys">
+          <p class="sys__k">NVIDIA Jetson Orin Nano Super</p>
+          <h3>Stark's body</h3>
+          <p>JetPack 6.2 running a fine-tuned 4B vision-language model on llama.cpp, a RealSense depth camera, and a servo neck on hardware PWM set up through a device-tree overlay.</p>
+          <dl><div><dt>Speed</dt><dd>~15 tok/s</dd></div><div><dt>Power</dt><dd>25 W</dd></div><div><dt>Tools</dt><dd>40+ MCP</dd></div></dl>
+        </article>
+        <article class="sys">
+          <p class="sys__k">Home lab</p>
+          <h3>Three laptops and a Jetson, always on</h3>
+          <p>Self-hosted Supabase, a Forgejo Git server that mirrors seven MSS repositories, and app hosting and storage on a Tailscale mesh, with Cloudflare tunnels for the few public endpoints.</p>
+          <dl><div><dt>Nodes</dt><dd>4</dd></div><div><dt>Mesh</dt><dd>Tailscale</dd></div><div><dt>Git</dt><dd>Forgejo</dd></div></dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PATH: experience with the armoured samurai -->
+  <section class="path" id="path">
+    <div class="path__fig" aria-hidden="true">
+      <img src="assets/art/samurai-armor.webp" alt="" loading="lazy" id="armor" />
+      <div class="path__mist"></div>
+    </div>
+    <div class="path__list">
+      <p class="eyebrow">五 · Path</p>
+      <h2 class="h2"><span class="brush">道</span> The way so far</h2>
+      <ol class="steps" id="steps"></ol>
+      <h3 class="skills__h">Tools I reach for</h3>
+      <div class="skills" id="skills"></div>
+      <p class="lead-line">Organizer (Lead), GDG on Campus RIT · Innovation and Technical Lead, PALS Club · Founder, CSR-RIT</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <p class="contact__kanji" aria-hidden="true">道</p>
+    <div class="contact__body">
+      <p class="eyebrow">六 · Contact</p>
+      <h2 class="contact__h">It starts with<br /><em>a conversation.</em></h2>
+      <p class="contact__p">Open to internships in edge AI, embedded systems and EV, and to anyone building something that should exist.</p>
+      <a class="sealbtn" href="mailto:saravananvarun6@gmail.com">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#seal" filter="url(#stamp)" /></svg>
+        <span>saravananvarun6@gmail.com</span>
+      </a>
+      <ul class="contact__links">
+        <li><a href="https://linkedin.com/in/varun-ecerit" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://github.com/nyxri0f8" target="_blank" rel="noopener">GitHub ↗</a></li>
+        <li><a href="Varun_S_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF) ↗</a></li>
+      </ul>
+    </div>
+    <footer class="foot">
+      <p>© 2026 Varun S · Chennai</p>
+      <p class="foot__edu">B.E. Electronics and Communication Engineering · Rajalakshmi Institute of Technology, Chennai · 2024 – 2028</p>
+      <p class="foot__credits">Artwork in the public domain: Hasegawa Tōhaku, <i>Pine Trees</i> (Tokyo National Museum) · Sesshū Tōyō, <i>Haboku Sansui</i> (1495) · photographs by Felice Beato (1860s), via Wikimedia Commons. The mountains, mist, petals and laptop are rendered live in WebGL.</p>
+    </footer>
+  </section>
+</main>
+</body>
+</html>
