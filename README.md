@@ -1,6 +1,6 @@
 # 墨 Varun S — portfolio
 
-Live at **[nyx.fitti.in](https://nyx.fitti.in)**.
+Live at **[nyx.fitti.in](https://nyx.fitti.in)** (hosted on my home server through a Cloudflare Tunnel). Mirror: [nyxri0f8.github.io](https://nyxri0f8.github.io).
 
 A Japanese ink-painting portfolio. Pre-final year B.E. ECE at Rajalakshmi Institute of Technology, Chennai.
 
