@@ -1,19 +1,9 @@
-# 墨 Varun S — portfolio
+# Varun S, portfolio
 
-Live at **[nyx.fitti.in](https://nyx.fitti.in)** (hosted on my home server through a Cloudflare Tunnel). Mirror: [nyxri0f8.github.io](https://nyxri0f8.github.io).
+Live at **[nyx.fitti.in](https://nyx.fitti.in)**. Mirror: [nyxri0f8.github.io](https://nyxri0f8.github.io).
 
-A Japanese ink-painting portfolio. Pre-final year B.E. ECE at Rajalakshmi Institute of Technology, Chennai.
+A journey through space, built with three.js: an opening film, then the Milky Way, a nebula, a ringed planet, a black hole, a star nursery and a galaxy. The skies, the figure, the sound and the lettering are all made by code.
 
-- **Intro film:** a three.js flight through mountains, sakura groves, a torii gate and a pagoda town.
-- **Hero:** a WebGL sumi-e shader with mountain layers and a red sun. The name is brush-written letter by letter, and a sakura tree grows beside it.
-- **Sound:** koto, wind and wind-chimes, generated live with the Web Audio API. Nothing is loaded from a file.
-- **Interaction:** the pointer leaves a dry-brush ink trail, and sakura petals drift as 3D objects.
-- **Work:** a three.js laptop opens as you scroll and shows each project.
+This repo holds the built site only. The earlier Japanese ink-painting version is kept on the [`sumi-v4`](https://github.com/nyxri0f8/nyxri0f8.github.io/tree/sumi-v4) branch.
 
-It's plain static files with no build step. Libraries load from a CDN: three.js, GSAP with ScrollTrigger, and Lenis.
-
-```
-python -m http.server 5180
-```
-
-Paintings used are public domain: Sesshū Tōyō's *Haboku Landscape* and Hasegawa Tōhaku's *Pine Trees*. Credits are in the site footer.
+The figure is a fan sculpture inspired by Alien X from *Ben 10*, a character of Cartoon Network, modelled from scratch. This site is not connected to Cartoon Network. Earth maps are the NASA-based ones from the three.js examples.
